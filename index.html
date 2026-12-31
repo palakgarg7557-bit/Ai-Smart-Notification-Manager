@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Smart Notification Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Loading screen -->
+<div id="loader"><div><div class="logo big">🔔</div><p class="mut">Loading your notifications…</p><div class="bar"><i></i></div></div></div>
+
+<!-- First-launch welcome screen -->
+<div id="welcome" hidden>
+  <div class="card">
+    <div class="logo big">🔔</div>
+    <h1>Welcome to Smart Notifier</h1>
+    <p class="mut" style="margin:.8rem 0 1.2rem">Sort, rank and focus on what matters. Analysis uses transparent keyword rules, not a trained AI model, and every decision is explained.</p>
+    <button class="btn" id="startBtn">Get started</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside id="side">
+    <div class="brand"><span class="logo">🔔</span><b>AI Smart<br>Notifier</b></div>
+    <nav id="nav">
+      <button data-view="dashboard" class="on">🏠 Dashboard</button>
+      <button data-view="all">🔔 All Notifications</button>
+      <button data-view="important">⭐ Important</button>
+      <button data-view="categories">🗂️ Categories</button>
+      <button data-view="reminders">⏰ Reminders</button>
+      <button data-view="analytics">📊 Analytics</button>
+      <button data-view="settings">⚙️ Settings</button>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header>
+      <button id="menuBtn" class="ghost" aria-label="Open menu">☰</button>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search title, message, category, source…" aria-label="Search notifications">
+        <button id="qClear" hidden aria-label="Clear search">✕</button>
+      </div>
+      <button id="themeBtn" class="ghost" aria-label="Toggle light and dark theme">🌙</button>
+      <button id="bell" class="ghost" aria-label="Show unread notifications">🔔<span id="badge" class="dot" hidden>0</span></button>
+      <div class="user"><span class="av">U</span><span class="un">You</span></div>
+    </header>
+    <main>
+      <section class="view on" id="v-dashboard"></section>
+      <section class="view" id="v-all"></section>
+      <section class="view" id="v-important"></section>
+      <section class="view" id="v-categories"></section>
+      <section class="view" id="v-reminders"></section>
+      <section class="view" id="v-analytics"></section>
+      <section class="view" id="v-settings"></section>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg"></dialog>
+<div id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
